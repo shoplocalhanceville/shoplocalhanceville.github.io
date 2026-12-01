@@ -338,11 +338,39 @@ def tabs_for(x):
   if x.get('documents'):t.append('documents')
   if srcs_of(x):t.append('references')
   t.append('related');return t
+def _meta_pad(text, x, limit=155):
+  text=re.sub(r' +',' ', (text or '').strip())
+  if len(text)<70:
+    extra=[]
+    if x.get('category'): extra.append('Listed under '+x['category'])
+    if x.get('address'): extra.append(x['address'])
+    text=re.sub(r' +',' ', (text+' '+'. '.join(extra)+'. Shop Local Hanceville directory.').strip())
+  if len(text)>limit: text=text[:limit-3].rsplit(' ',1)[0]+'...'
+  return text
+def _short_title(parts, limit=60):
+  t=' | '.join(p for p in parts if p)
+  if len(t)<=limit: return t
+  parts=list(parts)
+  while len(' | '.join(p for p in parts if p))>limit and len(parts)>1:
+    parts.pop()
+  t=' | '.join(p for p in parts if p)
+  return t if len(t)<=limit else t[:limit-1].rsplit(' ',1)[0]
+
 def place(x,prev,nxt):
   s=x['slug'];cat=x['category'];cs=slug(cat);n=x['name'];ty=stype(x)
   desc=x.get('description') or f'{n} is listed in the {cat} section of our Hanceville directory.'
-  meta=(desc[:150].rsplit(' ',1)[0]+'...') if len(desc)>155 else desc
-  img=BASE+x['logo'] if x.get('logo') else None
+  def _meta_from(x, desc):
+    parts=[(desc or '').strip()]
+    if x.get('address'): parts.append(x['address'])
+    if x.get('phone'): parts.append('Phone '+str(x['phone']))
+    if x.get('category'): parts.append('Listed under '+x['category']+' in the Hanceville directory.')
+    text=re.sub(r' +',' ', ' '.join(p for p in parts if p)).strip()
+    if len(text)<70: text=(text+' Shop Local Hanceville free local directory.').strip()
+    if len(text)>155: text=text[:150].rsplit(' ',1)[0]+'...'
+    return text
+  meta=_meta_from(x, desc)
+  _logo=x.get('logo')
+  img=(BASE+_logo) if (_logo and not str(_logo).lower().endswith('.svg')) else None
   ent={"@type":ty,"@id":BASE+f'place-{s}.html#entity',"name":n,"description":desc,"url":BASE+f'place-{s}.html'}
   if ty=='Person':
     ent.pop('url');ent["mainEntityOfPage"]=BASE+f'place-{s}.html'
@@ -365,7 +393,7 @@ def place(x,prev,nxt):
   sub=E(x['service']) if x.get('service') else E(cat)
   def page(k,body):
     path=tab_file(s,k);tl=lab[k]
-    title=f'{n} | Hanceville, AL | {cat}' if k=='bio' else f'{n} {tl} | Hanceville Entertainment & Shopping'
+    title=_short_title([n, 'Hanceville, AL'] if k=='bio' else [n, tl, 'Hanceville AL'])
     md=meta if k=='bio' else TABDESC[k](x)
     crumb=[('Home','index.html'),('All Places','places.html'),(cat,f'category-{cs}.html')]+([(n,None)] if k=='bio' else [(n,f'place-{s}.html'),(tl,None)])
     graph=[bl([(t,h or path) for t,h in crumb][0:1]+[(t,h or path) for t,h in crumb][1:])]
@@ -440,12 +468,12 @@ def place(x,prev,nxt):
   if nxt:ln+=f'<a href="place-{nxt["slug"]}.html">{E(nxt["name"])} &rarr;</a>'
   page('related',b+ln+'</nav></section>')
 TABDESC={'hours':lambda x:f'Opening hours for {x["name"]} in the Hanceville area, with the source and the date we last checked them.',
- 'contact':lambda x:f'Phone, email and website for {x["name"]} in the Hanceville area.',
- 'location':lambda x:f'Address and directions for {x["name"]}, plus other listings on the same street.',
+ 'contact':lambda x:_meta_pad(f'Phone, email and website for {x["name"]} in the Hanceville area.', x),
+ 'location':lambda x:_meta_pad(f'Address and directions for {x["name"]}{(", "+x["address"]) if x.get("address") else ""}.', x),
  'social':lambda x:f'Official Facebook Page and website for {x["name"]}, with recent posts that load only when you ask.',
- 'media':lambda x:f'Photos of {x["name"]} from official sources.',
- 'documents':lambda x:f'Official documents published by {x["name"]}.',
- 'related':lambda x:f'More {x["category"]} listings near Hanceville, related to {x["name"]}.'}
+ 'media':lambda x:_meta_pad(f'Photos of {x["name"]} from official sources.', x),
+ 'documents':lambda x:_meta_pad(f'Official documents published by {x["name"]}.', x),
+ 'related':lambda x:_meta_pad(f'More {x["category"]} listings near Hanceville, related to {x["name"]}.', x)}
 TABHINT={'hours':lambda x:'Opening hours and when we last checked them','contact':lambda x:x.get('phone') or 'Phone, email and website',
  'location':lambda x:x.get('address') or 'Address and directions','social':lambda x:'Facebook Page and website','media':lambda x:'Photos',
  'documents':lambda x:'Official documents','references':lambda x:'Where this information comes from','related':lambda x:f'More in {x["category"]}'}
