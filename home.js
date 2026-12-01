@@ -285,6 +285,18 @@ document.querySelectorAll("[data-rail]").forEach(function(btn){
   btn.addEventListener("click",function(){
     var rail=document.getElementById(btn.getAttribute("data-rail"));
     rail.scrollBy({left:(btn.getAttribute("data-dir")==="left"?-1:1)*rail.clientWidth*0.8,behavior:"smooth"});});});
+
+document.querySelectorAll('.rail[tabindex="0"]').forEach(function(rail){
+  rail.addEventListener("keydown",function(e){
+    if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"&&e.key!=="Home"&&e.key!=="End")return;
+    e.preventDefault();
+    var w=rail.clientWidth*0.8;
+    if(e.key==="ArrowLeft")rail.scrollBy({left:-w,behavior:"smooth"});
+    else if(e.key==="ArrowRight")rail.scrollBy({left:w,behavior:"smooth"});
+    else if(e.key==="Home")rail.scrollTo({left:0,behavior:"smooth"});
+    else rail.scrollTo({left:rail.scrollWidth,behavior:"smooth"});
+  });
+});
 /* ---------- live suggestions ---------- */
 var sug=document.getElementById("suggest");
 function suggest(){
