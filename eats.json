@@ -43,28 +43,7 @@
   "hours_source": "https://www.cullmantribune.com/2026/10/23/small-business-spotlight-country-wok-features-new-menu/ (checked Nov. 6, 2026)",
   "source_checked": "2026-11-06"
  },
- {
-  "group": "Hometown Favorites",
-  "name": "Hanceville Drug Co Soda Fountain",
-  "summary": "This soda fountain sits inside a pharmacy that has served Hanceville since 1916. Order a scoop, a sundae, a float, a shake or the famous cherry ice. Bring the kids.",
-  "tags": [
-   "ice cream",
-   "soda fountain",
-   "milkshake",
-   "cherry ice",
-   "dessert"
-  ],
-  "address": "101 Commercial St SE, Hanceville",
-  "phone": "(256) 352-4110",
-  "website": "https://www.hancevilledrug.com/sodafountain",
-  "source": "https://www.hancevilledrug.com/sodafountain",
-  "logo": "logos/hanceville-drug-co-soda-fountain.webp",
-  "logo_source": "https://images.squarespace-cdn.com/content/v1/62a79856b802aa5890ecadfc/5a5cad93-14ca-407b-a06f-51338b44ca76/HDCO+LOGO.jpg?format=1500w",
-  "hours": "Monday to Friday 8 AM to 5:30 PM; Saturday 8 AM to 2 PM; closed Sunday",
-  "hours_source": "https://www.hancevilledrug.com/contactus (checked Nov. 6, 2026)",
-  "source_checked": "2026-11-06"
- },
- {
+  {
   "group": "Hometown Favorites",
   "name": "Dodge City Restaurant",
   "summary": "You'll find it inside the Dodge City Travel Center. Locals and truck drivers both eat here, and the fried cheeseburger has a loyal following.",
