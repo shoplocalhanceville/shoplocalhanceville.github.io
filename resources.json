@@ -233,38 +233,6 @@
  {
   "group": "Seniors & Elderly",
   "level": "State",
-  "name": "SHIP Medicare Counseling",
-  "summary": "Free, unbiased help understanding Medicare, choosing a drug plan, Medigap, Medicare Savings Programs, bills and appeals. Counselors do not sell insurance.",
-  "who": "Anyone with Medicare, people about to get Medicare, and their families.",
-  "phone": "1-800-243-5463",
-  "website": "https://alabamaageline.gov/ship/",
-  "how": "Locally, call NARCOG at (256) 355-4515, extension 244.",
-  "tags": [
-   "medicare",
-   "insurance",
-   "part d",
-   "medigap",
-   "seniors"
-  ]
- },
- {
-  "group": "Seniors & Elderly",
-  "level": "State",
-  "name": "Alabama Department of Senior Services",
-  "summary": "The state agency for older Alabamians. Call 1-800-AGE-LINE for help with senior meals, prescription help, Medicare, caregiver support and more.",
-  "who": "Seniors, adults with disabilities and family caregivers anywhere in Alabama.",
-  "phone": "1-800-243-5463",
-  "website": "https://alabamaageline.gov/",
-  "tags": [
-   "ageline",
-   "seniors",
-   "elderly",
-   "state"
-  ]
- },
- {
-  "group": "Seniors & Elderly",
-  "level": "State",
   "name": "Medicaid Waiver Care at Home",
   "summary": "Medicaid waiver programs help people stay at home instead of moving to a nursing home. A case manager can set up personal care, homemaker help and other services at no cost to the family.",
   "who": "People whose doctor says they need nursing home level care and who have full Medicaid or may qualify for it. NARCOG serves Cullman, Lawrence and Morgan counties.",
