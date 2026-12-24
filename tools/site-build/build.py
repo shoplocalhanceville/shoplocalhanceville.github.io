@@ -105,7 +105,7 @@ def head(title,desc,f,extra='',lang='en',img='',noindex=False):
   loc='es_US' if lang=='es' else 'en_US'
   return f'''<!doctype html>
 <html lang="{lang}"><head>{GA_TAG}
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp(img)}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{csp(img)}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>(function(){{try{{var t=localStorage.getItem('hes-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}}catch(e){{}}}})();</script>
 <title>{title}</title><meta name="description" content="{desc}">
 <meta name="color-scheme" content="light dark">
@@ -130,7 +130,7 @@ def nav(cur,lang='en'):
   out.append('</ul></nav>');return ''.join(out)
 def header(cur,search=True,lang='en'):
   es=lang=='es'
-  ph='Buscar en el sitio...' if es else 'Search Hanceville...'
+  ph='Buscar' if es else 'Search'
   s=f'<div class="head-search"><form class="gs" id="gs-form" role="search" action="search.html" method="get"><label for="gs-q" class="sr">{"Buscar en todo el sitio" if es else "Search the whole site"}</label><input id="gs-q" name="q" type="search" placeholder="{ph}" autocomplete="off" aria-controls="gs-res" aria-autocomplete="list"><button type="submit" class="gs-go" aria-label="{"Buscar" if es else "Search"}">{I("search")}</button><div class="gs-res" id="gs-res" aria-live="polite"></div></form></div>' if search else ''
   other=EN_OF.get(cur,'index.html') if es else ES_PAIRS.get(cur,'es.html')
   lt=f'<a class="lang" href="{other}" hreflang="{"en" if es else "es"}" lang="{"en" if es else "es"}">{I("languages")}<span>{"English" if es else "Espa&ntilde;ol"}</span></a>'
@@ -447,7 +447,7 @@ open('index.html','w').write(home)
 PAGES={'events':("Upcoming Events","Explore","Festivals, ballgames, library storytimes, markets and other things to do around Hanceville and Cullman County. Events drop off the list once they are over.",GC),
 'eats':("Local Eats","Explore","Hometown restaurants, newer places and daily specials around Hanceville. Fair warning: you might get hungry.",''),
 'shops':("Hometown Shops","Explore","Shop local at the stores, makers and markets around Hanceville.",''),
-'businesses':("Business Directory","Explore","Restaurants, barbers, car lots, mechanics, banks, vets and more in Hanceville. Search by name or service, or tap a category.",'<label for="biz-q" class="flabel">Search businesses</label><input id="biz-q" class="field" type="search" placeholder="Filter businesses, like oil change or haircut" autocomplete="off"><div class="chips" id="biz-chips" role="group" aria-label="Filter by category"></div>'),
+'businesses':("Business Directory","Explore","Restaurants, barbers, car lots, mechanics, banks, vets and more in Hanceville. Search by name or service, or tap a category.",'<label for="biz-q" class="flabel">Search businesses</label><input id="biz-q" class="field" type="search" placeholder="Filter by name or service" autocomplete="off"><div class="chips" id="biz-chips" role="group" aria-label="Filter by category"></div>'),
 'news':("Local News","Community","Every story we have published, newest first. Tap a headline to read it, with links to the original sources.",'<p class="note">Want to know who serves on the City Council or when it meets next? Visit our <a href="council.html">City Council page</a> for photos, the meeting schedule, agendas and minutes.</p>'),
 'nonprofits':("Nonprofits","Community","Local groups that feed neighbors and support families in Hanceville, and how you can pitch in.",''),
 'resources':("More Resources: State and Federal Help","More Resources","These programs are run by the State of Alabama, the federal government and Cullman County agencies rather than the City of Hanceville. For city departments, see <a href=\"departments.html\">Departments and Contacts</a>.",'<div class="crisis" role="region" aria-label="Crisis numbers"><h2 class="ch">Need help right now?</h2><p>If you or someone else is in danger, call 911. For a mental health crisis, call or text 988. For domestic violence, call 1&#8209;800&#8209;650&#8209;6522. All are free and open 24 hours.</p><div class="acts"><a class="btn" href="tel:911">Call 911</a><a class="btn" href="tel:988">Call 988</a><a class="btn" href="sms:988">Text 988</a><a class="btn" href="tel:18006506522">DV Hotline</a></div></div><p class="big-p" style="margin-top:18px">Each listing is marked <b>Local</b> (in or serving Cullman County), <b>State</b> (Alabama programs) or <b>Federal</b> (national programs). Tap a button to show only one kind.</p>'),
@@ -480,7 +480,7 @@ for k,(t,sec,d,extra) in PAGES.items():
       if e.get('cost') and 'free' in e['cost'].lower(): ev["isAccessibleForFree"]=True
       evs.append(ev)
     extra_ld+=ld({"@context":"https://schema.org","@graph":evs})
-  FILT=f'<div class="filters"><label class="flabel" for="f-q">Search this page</label><input id="f-q" class="field" type="search" placeholder="Type a word, like {FILTER_HINT.get(k,"name")}" autocomplete="off"><div class="chips" id="f-chips" role="group" aria-label="Filter {t}"></div></div>'
+  FILT=f'<div class="filters"><label class="flabel" for="f-q">Search this page</label><input id="f-q" class="field" type="search" placeholder="Type a word" autocomplete="off"><div class="chips" id="f-chips" role="group" aria-label="Filter {t}"></div></div>'
   html=head(SEO[k][0],SEO[k][1],k+'.html',extra_ld)+f'\n<body data-page="{k}"'+(' data-school="wallace"' if k=='wallace' else '')+'>\n'+header(k+'.html')+f'''
 <main id="main"><div class="crumbbar"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; {sec} &rsaquo; {t}</nav></div></div><div class="page-head"><div class="wrap"><h1>{t}</h1><p>{d}</p></div></div>
 <section style="padding-top:20px"><div class="wrap">

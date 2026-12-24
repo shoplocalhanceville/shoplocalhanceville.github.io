@@ -64,6 +64,16 @@ body {
 
 a { color: var(--link); }
 
+.src a {
+  color: #4c1d95;
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .src a {
+  color: #ddd0ff;
+  background: #17151f;
+}
+
 .wrap {
   max-width: 1180px;
   padding: 0 20px;
@@ -354,3 +364,91 @@ footer .foot-links a { color: #ddd0ff; }
 .pl-grid { gap: 12px; }
 
 .story-wrap { max-width: 46rem; }
+
+/* Layout expansion and overflow guard for every shared page. */
+html, body { max-width: 100%; }
+img, svg, video, iframe { max-width: 100%; }
+.wrap,
+.page-head .wrap,
+main,
+footer .wrap {
+  max-width: min(1180px, 100%);
+  box-sizing: border-box;
+}
+h1, h2, h3, p, li, a, label, .lede, .page-head p {
+  overflow-wrap: anywhere;
+}
+.page-head {
+  padding: 28px 0 12px;
+}
+.page-head h1 {
+  letter-spacing: -0.03em;
+}
+.page-head .wrap {
+  display: grid;
+  gap: 8px;
+}
+.chips, .acts, .pl-cta, .pl-tabs .wrap, .foot-links ul {
+  max-width: 100%;
+}
+.field, .gs input, input.field {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.site-head {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+body {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.app-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #14111c;
+  border-top: 1px solid #2a2438;
+}
+.app-dock a {
+  flex: 1 1 0;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f7f4fc;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 12px;
+}
+.app-dock a[aria-current="page"] {
+  background: #5b21b6;
+  color: #ffffff;
+}
+body.has-app-dock { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+
+@media (min-width: 760px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .page-head { padding: 36px 0 16px; }
+}
+@media (min-width: 1100px) {
+  .wrap, .page-head .wrap, footer .wrap { max-width: min(1240px, 100%); }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pl-head .wrap { align-items: flex-start; }
+}
+@media (display-mode: standalone) {
+  .site-head, .topbar { padding-top: env(safe-area-inset-top, 0px); }
+}
+@media (min-width: 900px) {
+  .app-dock { display: none; }
+  body.has-app-dock { padding-bottom: env(safe-area-inset-bottom, 0px); }
+}
+@media (min-width: 900px) and (display-mode: standalone) {
+  .app-dock { display: flex; }
+  body.has-app-dock { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+}

@@ -238,13 +238,13 @@ def head(title,desc,path,ld,ogtype='website',img=None):
 </script>"""
   return f'''<!doctype html>
 <html lang="en"><head>{GA_TAG}
-<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 {THEME}
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}"><meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="{ogtype}"><meta property="og:site_name" content="Hanceville Entertainment &amp; Shopping"><meta property="og:locale" content="en_US"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{img}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(title)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{img}">
 <meta name="theme-color" content="#0b0710"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="style.css?v={CSSV}"><link rel="stylesheet" href="place.css?v=2">
+<link rel="stylesheet" href="style.css?v={CSSV}"><link rel="stylesheet" href="place.css?v=3">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>
 </head>
 '''
