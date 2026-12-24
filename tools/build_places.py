@@ -455,6 +455,8 @@ for cat,items in CATS.items():
   cs=slug(cat);items=CATS[cat]
   other=sorted(c for c in CATS if c!=cat)
   h=head(f'{cat} in Hanceville, AL | Hanceville Entertainment & Shopping',f'Every {cat} listing in our Hanceville directory, with a full page for each one.',f'category-{cs}.html',{"@context":"https://schema.org",**bl([('Home',''),('All Places','places.html'),(cat,f'category-{cs}.html')])})
+  _ild={"@context":"https://schema.org","@type":"ItemList","@id":BASE+f'category-{cs}.html#listings',"name":f'{cat} listings in Hanceville and Cullman County',"numberOfItems":len(items),"itemListElement":[{"@type":"ListItem","position":i+1,"item":{"@type":"Organization","name":x["name"],"url":BASE+f'place-{x["slug"]}.html'}} for i,x in enumerate(items)]}
+  h=h.replace('</head>','<script type="application/ld+json">'+json.dumps(_ild,ensure_ascii=False,separators=(",",":"))+'</script>\n</head>',1)
   h=h.replace('</head>',SPCSS+'</head>',1)
   h+=f'<body data-page="category">\n{HEADER}<main id="main">'+crumbs([('Home','index.html'),('All Places','places.html'),(cat,None)])
   _tl=[tile(x) for x in items]
@@ -489,9 +491,31 @@ simple('about.html','About Us | Hanceville Entertainment & Shopping','Who we are
  '<section class="pl-sec"><h2>How we check listings</h2><p>We only publish details we can confirm on an official source, such as a business\'s own website, its own Facebook Page, a listing the owner has claimed, or a public record. When we cannot confirm something, we leave it off rather than guess. Every listing shows its sources on our <a href="sources.html">Sources and References</a> page.</p></section>'
  f'<section class="pl-sec"><h2>Listings are free</h2><p>Business owners can ask to be added, corrected or removed at any time. See our <a href="contact.html">Contact page</a> or message <a href="{FB}" target="_blank" rel="noopener noreferrer">our Facebook Page</a>.</p></section>')
 simple('contact.html','Contact Us | Hanceville Entertainment & Shopping','How to reach Hanceville Entertainment & Shopping to add a listing, fix a detail or share local news.','Contact Us',
- f'<section class="pl-sec"><h2>The fastest way to reach us</h2><p>Send a message to <a href="{FB}" target="_blank" rel="noopener noreferrer">our Facebook Page</a>. We read every message and usually reply within a day or two.</p><p><a class="btn" href="{FB}" target="_blank" rel="noopener noreferrer">Message us on Facebook</a></p></section>'
- '<section class="pl-sec"><h2>What to send us</h2><ul class="pl-links"><li><strong>A new listing:</strong> the business name, address, phone and a link to its website or Facebook Page.</li><li><strong>A correction:</strong> the listing name, what is wrong, and a link where we can confirm the right detail.</li><li><strong>A removal:</strong> the listing name. Owners can have a listing removed at any time.</li><li><strong>Local news or an event:</strong> a link to the official post or announcement.</li></ul></section>'
- '<section class="pl-sec"><h2>Business owners</h2><p>Want your business featured? Read how on the <a href="businesses.html#get-featured">Get Featured</a> section of the Business Directory.</p></section>')
+ f'''<section class="pl-sec"><h2>The fastest way to reach us</h2><p>Send a message to <a href="{FB}" target="_blank" rel="noopener noreferrer">our Facebook Page</a>. We read every message and usually reply within a day or two.</p><p><a class="btn" href="{FB}" target="_blank" rel="noopener noreferrer">Message us on Facebook</a></p></section>
+<section class="pl-sec"><h2>What to send us</h2><ul class="pl-links"><li><strong>A new listing:</strong> the business name, address, phone and a link to its website or Facebook Page.</li><li><strong>A correction:</strong> the listing name, what is wrong, and a link where we can confirm the right detail.</li><li><strong>A removal:</strong> the listing name. Owners can have a listing removed at any time.</li><li><strong>Local news or an event:</strong> a link to the official post or announcement.</li></ul></section>
+<section class="pl-sec" id="listing-form"><h2>Community submission and listing update</h2>
+<p>Use this form to draft a new listing, a correction, a removal, or a local news tip. The form is not connected yet, so it does not send anything. Until it is connected, please message <a href="https://www.facebook.com/2333964643484816" target="_blank" rel="noopener noreferrer">our Facebook Page</a>.</p>
+<form class="submit-form" action="" method="post">
+<label for="sub-kind">What are you sending?
+<select id="sub-kind" name="kind" required>
+<option value="">Choose one</option>
+<option value="new">A new listing</option>
+<option value="update">A listing update</option>
+<option value="remove">A removal request</option>
+<option value="news">Local news or an event</option>
+</select></label>
+<label for="sub-name">Business, organization, or event name
+<input id="sub-name" name="name" type="text" autocomplete="organization" required></label>
+<label for="sub-details">Details we should check
+<textarea id="sub-details" name="details" required></textarea></label>
+<label for="sub-source">Official source link, if you have one
+<input id="sub-source" name="source" type="url" inputmode="url" placeholder="https://"></label>
+<label for="sub-contact">How we can reach you
+<input id="sub-contact" name="contact" type="text" autocomplete="on"></label>
+<p class="form-note">This form stays on this page. It does not collect or send your information.</p>
+<button class="btn" type="submit" disabled>Submit is not connected yet</button>
+</form></section>
+<section class="pl-sec"><h2>Business owners</h2><p>Want your business featured? Read how on the <a href="businesses.html#get-featured">Get Featured</a> section of the Business Directory.</p></section>''')
 simple('privacy.html','Privacy Policy | Hanceville Entertainment & Shopping','What this site stores, what it does not collect, and how Facebook content and map links work.','Privacy Policy',
  '<section class="pl-sec"><h2>Effective date</h2><p>Effective date: November 11, 2026. This policy was previously updated October 24, 2026.</p></section>'
  '<section class="pl-sec"><h2>The short version</h2><p>This site has no accounts, no sign up forms, no advertising. We do not collect your name, email or location.</p><p>We use Google Analytics to count visits and see which pages people use, so we can improve this site. Google Analytics uses cookies and sends usage information to Google.</p></section>'

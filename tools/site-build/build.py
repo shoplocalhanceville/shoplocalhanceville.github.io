@@ -42,7 +42,7 @@ BASE="https://shoplocalhanceville.github.io/"
 FB="https://www.facebook.com/ShopLocalAlabama"
 EMAIL="shoplocalhanceville@gmail.com"
 MAIL=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
-V="15"
+V="17"
 _icons.VER=V
 SIGNUP_URL=""  # paste the MailerLite hosted form URL here (https://...) once he creates it
 # Visitor stats (GoatCounter). Leave empty to keep stats switched off. To switch on, put the site code here, like "hanceville".

@@ -1,0 +1,154 @@
+/* Homepage 2027 overlay. Loaded after home.css. */
+
+:root {
+  --bg: #f6f4fa;
+  --surface: #ffffff;
+  --surface-alt: #eee8f7;
+  --raised: #ffffff;
+  --ink: #16121f;
+  --ink-2: #3f3a4d;
+  --line: #d5cde4;
+  --purple: #5b21b6;
+  --purple-deep: #4c1d95;
+  --purple-bright: #6d28d9;
+  --gold: #5b21b6;
+  --focus: #5b21b6;
+  --bar-bg: #14111c;
+  --bar-ink: #f7f4fc;
+  --radius: 18px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0b11;
+  --surface: #17151f;
+  --surface-alt: #221e2d;
+  --raised: #17151f;
+  --ink: #f6f3fb;
+  --ink-2: #d2cbe0;
+  --line: #3a3450;
+  --purple: #c4b5fd;
+  --purple-deep: #ddd0ff;
+  --purple-bright: #ddd0ff;
+  --gold: #c4b5fd;
+  --focus: #c4b5fd;
+  --bar-bg: #100e16;
+  --bar-ink: #f7f4fc;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.topbar {
+  background: var(--bar-bg);
+  background-image: none;
+  border-bottom: 1px solid #2a2438;
+  padding: 12px 18px;
+}
+
+.topbar .brand {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.daynight {
+  border-radius: 999px;
+  background: #ffffff;
+  color: #16121f;
+}
+
+[data-theme="dark"] .daynight {
+  background: #221e2d;
+  color: #f6f3fb;
+}
+
+.bd-build { max-width: 1180px; }
+
+.bd-build-in {
+  background: #24183a;
+  border: 1px solid #3d2d5c;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.heroPanel {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 28px 20px 22px;
+  border-radius: 24px;
+  background: #1b1428;
+  box-shadow: none;
+}
+
+.heroPanel h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+.heroPanel h1 span { color: #ddd0ff !important; }
+
+.bigsearch {
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.wrap,
+.railwrap,
+main,
+footer,
+#siteinfo {
+  max-width: 1180px;
+}
+
+.card,
+.fcard,
+.ktile {
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(22, 18, 31, 0.06), 0 10px 28px rgba(22, 18, 31, 0.08);
+}
+
+.btn-primary {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+#mypages .gloss {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px !important;
+}
+
+.ctaBanner {
+  background: #24183a;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.tabbar {
+  background: #14111c;
+  background-image: none;
+  border-top: 1px solid #2a2438;
+}
+
+.helpchip.danger {
+  background: #9f1239;
+  border-color: #9f1239;
+  color: #ffffff;
+}
+
+.skiplink {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+#library-promo a {
+  background: #24183a !important;
+  border-left-color: #c4b5fd !important;
+}
+
+@media (max-width: 680px) {
+  .heroPanel { margin-left: 12px; margin-right: 12px; }
+}

@@ -61,3 +61,7 @@
   .ws5-assistant[open] { animation: ws5-in 160ms ease-out; }
   @keyframes ws5-in { from { transform: translateY(6px); opacity: 0.4; } }
 }
+
+/* 2027 assistant contrast */
+.ws5-ask-btn{background:#5b21b6;color:#fff}
+.ws5-assistant{background:#14111c;border-color:#5b21b6}
