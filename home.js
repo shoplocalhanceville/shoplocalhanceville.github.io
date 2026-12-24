@@ -63,7 +63,7 @@ if(wx){var wxCtl=window.AbortController?new AbortController():null;
  .then(function(r){return r.json();})
  .then(function(f){var t=f.properties.periods[0];
    wx.textContent="Hanceville now: "+t.temperature+"\u00B0"+t.temperatureUnit+", "+t.shortForecast+" (National Weather Service)";})
- .catch(function(){wx.textContent="Weather unavailable right now \u2014 see weather.gov.";});}
+ .catch(function(){wx.textContent="Weather unavailable right now. See weather.gov.";});}
 /* ---------- filtering state ---------- */
 var q=document.getElementById("q"),catSel=document.getElementById("catSel"),
     sortSel=document.getElementById("sortSel"),savedOnly=document.getElementById("savedOnly"),openNow=document.getElementById("openNow"),
@@ -174,6 +174,12 @@ function apply(scroll){
     var hay=hayOf(r);
     return toks.every(function(t){return hay.indexOf(t)>=0;});});
   if(sortSel.value==="kind")filtered.sort(function(a,b){return (a.category||"").localeCompare(b.category||"")||a.name.localeCompare(b.name);});
+  else if(toks.length)filtered.sort(function(a,b){
+    var an=norm(a.name),bn=norm(b.name),term=toks.join(" ");
+    var as=an.indexOf(term)===0?0:an.indexOf(term)>=0?1:2;
+    var bs=bn.indexOf(term)===0?0:bn.indexOf(term)>=0?1:2;
+    return as-bs||a.name.localeCompare(b.name);
+  });
   else filtered.sort(function(a,b){return a.name.localeCompare(b.name);});
   shown=0;grid.textContent="";renderMore();
   count.textContent=filtered.length+" "+T("places found")+(townFilter?" in "+townFilter:"");
@@ -319,6 +325,7 @@ document.getElementById("zSmall").addEventListener("click",function(){scale=Math
 document.getElementById("zFit").addEventListener("click",function(){scale=1;zimg.style.transform="scale(1)";});
 document.getElementById("zClose").addEventListener("click",function(){dlg.close();});
 document.getElementById("toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+var homeTab=document.getElementById("homeTab");if(homeTab)homeTab.addEventListener("click",function(ev){ev.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
 var bootApplied=false;
 function bootApply(){if(bootApplied)return;bootApplied=true;apply(false);}
 idle(bootApply);

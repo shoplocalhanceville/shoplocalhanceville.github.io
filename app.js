@@ -28,10 +28,11 @@ var PAGES=[
  {k:'resources',f:'resources.html',t:'More Resources (State & Federal)',ic:'\ud83e\udd1d',j:'resources.json',g:'group',o:['Crisis & Emergency','Seniors & Elderly','Food & SNAP','DHR Services','Child Care','Federal Programs','Everyone','Women','Children & Families','Veterans']},
  {k:'wallace',f:'wallace.html',t:'Wallace State Services',ic:'\ud83c\udf93',j:'wallace.json',g:'group',o:['Getting Started','Paying for College','Help in the Classroom','Careers and Training','Health, Safety and Support','Campus Life','Community Services']}
 ];
-var today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(new Date());
+var today=new Intl.DateTimeFormat('en-CA').format(new Date());
 var cur=document.body.getAttribute('data-page');
 var cache={};
 function get(p){if(!cache[p.k])cache[p.k]=fetch(p.j+'?v='+Math.floor(Date.now()/6e5)).then(function(r){return r.json();}).then(function(d){if(p.k==='news')d=d.map(function(e){e.name=e.headline;e.group=e.category;e.link='story-'+e.id+'.html';e.source=(e.sources&&e.sources[0]||{}).url;var x=dd(e.date);e.date2=x.m+' '+x.d+', '+e.date.slice(0,4);return e;}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;});if(p.k==='events')d=d.filter(function(e){return (e.end||e.start)>=today;}).sort(function(a,b){return a.start<b.start?-1:a.start>b.start?1:0;});return d;});return cache[p.k];}
+function matchAll(term,hay){hay=String(hay||'').toLowerCase();return term.split(/\s+/).filter(Boolean).every(function(w){return hay.indexOf(w)>=0;});}
 function slug(s){return s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,' ').trim().replace(/ /g,'_');}
 function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n;}
 function safe(h){return /^(https:\/\/|tel:|mailto:|sms:)/i.test(String(h||''))?h:null;}
@@ -116,7 +117,7 @@ var IDX=null,resetFilter=null;
 if(q){try{var qs=new URLSearchParams(location.search).get('q');if(qs){q.value=qs.slice(0,100);setTimeout(run,0);}}catch(e){}}
 function run(){var t=q.value.trim().toLowerCase();if(t.length<2){res.classList.remove('open');res.replaceChildren();return;}
  (IDX||(IDX=Promise.all(PAGES.map(function(p){return get(p).then(function(d){return d.map(function(e){return{p:p,e:e,h:[e.name,e.summary,e.type,e.service,(e.tags||[]).join(' '),e.category,e.group,e.address,e.venue,e.town,e.host,e.level,e.who].join(' ').toLowerCase()};});}).catch(function(){return[];});})).then(function(a){return [].concat.apply([],a);}))).then(function(all){
-  var words=t.split(/\s+/),out=[];all.forEach(function(x){if(words.every(function(w){return x.h.indexOf(w)>=0;}))out.push(x);});
+  var words=t.split(/\s+/),out=[];all.forEach(function(x){if(words.every(function(w){return x.h.indexOf(w)>=0;}))out.push(x);});out.sort(function(a,b){var an=a.e.name.toLowerCase(),bn=b.e.name.toLowerCase();var as=an.indexOf(t)===0?0:an.indexOf(t)>=0?1:2;var bs=bn.indexOf(t)===0?0:bn.indexOf(t)>=0?1:2;return as-bs||an.localeCompare(bn);});
   res.replaceChildren();if(!out.length){res.appendChild(el('p',null,'We didn\u2019t find a match. Try a different word.'));}
   out.slice(0,30).forEach(function(x){var a=el('a');a.href=x.e.link||(x.p.f+'#'+slug(x.e.name));a.appendChild(el('small',null,x.p.t));a.appendChild(el('div',null,x.e.name));res.appendChild(a);});
   res.classList.add('open');});}
@@ -125,7 +126,7 @@ var box=document.getElementById('list'),st=document.getElementById('status');
 if(P&&box){get(P).then(function(d){
  if(P.k==='businesses'){d.sort(function(a,b){return a.name.localeCompare(b.name);});var bq=document.getElementById('biz-q'),ch=document.getElementById('biz-chips'),c='All';
   ['All'].concat(P.o).forEach(function(x){var n=el('button','chip',x);n.type='button';n.setAttribute('aria-pressed',x==='All');n.onclick=function(){c=x;[].forEach.call(ch.children,function(y){y.setAttribute('aria-pressed',y===n);});go();};ch.appendChild(n);});
-  function go(){var t=bq.value.trim().toLowerCase();var f=d.filter(function(e){return(c==='All'||e.category===c)&&(!t||[e.name,e.service,(e.tags||[]).join(' '),e.category,e.summary,e.address].join(' ').toLowerCase().indexOf(t)>=0);});groups(box,f,P);st.textContent=f.length?f.length+' businesses shown':'We didn\u2019t find a match. Try a different word or category.';}
+  function go(){var t=bq.value.trim().toLowerCase();var f=d.filter(function(e){return(c==='All'||e.category===c)&&(!t||matchAll(t,[e.name,e.service,(e.tags||[]).join(' '),e.category,e.summary,e.address].join(' ')));});groups(box,f,P);st.textContent=f.length?f.length+' businesses shown':'We didn\u2019t find a match. Try a different word or category.';}
   bq.addEventListener('input',go);go();}
  else if(document.getElementById('f-chips')){var fq=document.getElementById('f-q'),fc=document.getElementById('f-chips'),cur='All';
   function addD(t,n){var p=t.split('-').map(Number),x=new Date(Date.UTC(p[0],p[1]-1,p[2]+n));return x.toISOString().slice(0,10);}
@@ -134,7 +135,7 @@ if(P&&box){get(P).then(function(d){
   var defs=P.k==='events'?[['All','Show all'],['week','This week'],['weekend','This weekend'],['Sports','Sports'],['free','Free']]:P.k==='resources'?[['All','Show all'],['Local','Local'],['State','State'],['Federal','Federal']]:[['All','Show all']].concat(P.o.map(function(g){return[g,g];}));
   function ok(e){if(cur==='All')return true;if(P.k==='events'){if(cur==='week')return e.start<=addD(today,6);if(cur==='weekend')return e.start<=wkE&&(e.end||e.start)>=wkS;if(cur==='free')return /free/i.test(e.cost||'');return e.group===cur;}if(P.k==='resources')return e.level===cur;return e[P.g]===cur;}
   defs.forEach(function(x){var n=el('button','chip',x[1]);n.type='button';n.setAttribute('aria-pressed',x[0]==='All');n.onclick=function(){cur=x[0];[].forEach.call(fc.children,function(y){y.setAttribute('aria-pressed',y===n);});go();};fc.appendChild(n);});
-  function go(){var t=fq.value.trim().toLowerCase();var f=d.filter(function(e){return ok(e)&&(!t||[e.name,e.summary,(e.tags||[]).join(' '),e.address,e.service,e.who,e.venue,e.host,e.town,e.group,e.level].join(' ').toLowerCase().indexOf(t)>=0);});groups(box,f,P);
+  function go(){var t=fq.value.trim().toLowerCase();var f=d.filter(function(e){return ok(e)&&(!t||matchAll(t,[e.name,e.summary,(e.tags||[]).join(' '),e.address,e.service,e.who,e.venue,e.host,e.town,e.group,e.level].join(' ')));});groups(box,f,P);
    st.textContent=(P.k==='events'&&!d.length)?'Nothing is on the calendar right now. Follow our Facebook Page and we\u2019ll post new events soon.':(cur==='All'&&!t)?'':(f.length?f.length+' shown. Tap Show all to see everything.':'We didn\u2019t find a match. Try a different word or tap Show all.');}
   resetFilter=function(){fq.value='';if(cur!=='All')fc.children[0].click();else go();};fq.addEventListener('input',go);go();}
  else{groups(box,d,P);st.textContent='';}

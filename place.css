@@ -41,3 +41,9 @@
 .fb-facade-pro .fbpro-hint{margin:0;font-size:.85rem;color:#C9C2DC}
 .fb-facade-pro .fb-load{cursor:pointer}
 .fb-facade-pro iframe{width:100%;max-width:500px;height:600px;border:0;display:block;margin:0 auto}
+
+/* 2027 place and category surfaces */
+.pl-logo{border-color:var(--p2,#5b21b6)}
+.pl-tile{background:var(--card,#fff);border-color:var(--line,#d5cde4);border-radius:16px}
+.pl-ini{background:#5b21b6}
+.pl-tabs a[aria-current="page"]{background:#5b21b6}
