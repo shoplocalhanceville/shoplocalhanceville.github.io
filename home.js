@@ -325,6 +325,7 @@ document.getElementById("zSmall").addEventListener("click",function(){scale=Math
 document.getElementById("zFit").addEventListener("click",function(){scale=1;zimg.style.transform="scale(1)";});
 document.getElementById("zClose").addEventListener("click",function(){dlg.close();});
 document.getElementById("toTop").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+(function(){var b=document.getElementById("toTop");if(!b)return;function sync(){if(window.scrollY>720)b.classList.add("is-on");else b.classList.remove("is-on");}window.addEventListener("scroll",sync,{passive:true});sync();})();
 var homeTab=document.getElementById("homeTab");if(homeTab)homeTab.addEventListener("click",function(ev){ev.preventDefault();window.scrollTo({top:0,behavior:"smooth"});});
 var bootApplied=false;
 function bootApply(){if(bootApplied)return;bootApplied=true;apply(false);}

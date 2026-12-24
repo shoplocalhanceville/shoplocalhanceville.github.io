@@ -242,4 +242,21 @@ if(np)get(pg('news')).then(function(d){d.slice(0,3).forEach(function(e){np.appen
 })();
 })();
 
+(function(){
+  if(document.querySelector('.tabbar')||document.querySelector('.app-dock'))return;
+  var dock=document.createElement('nav');
+  dock.className='app-dock';
+  dock.setAttribute('aria-label','App sections');
+  var path=(location.pathname.split('/').pop()||'index.html');
+  [['index.html','Home'],['directory.html','Directory'],['events.html','Events'],['news.html','News']].forEach(function(item){
+    var a=document.createElement('a');
+    a.href=item[0];
+    a.textContent=item[1];
+    if(path===item[0]||(item[0]==='index.html'&&(path===''||path==='index.html')))a.setAttribute('aria-current','page');
+    dock.appendChild(a);
+  });
+  document.body.appendChild(dock);
+  document.body.classList.add('has-app-dock');
+})();
+
 if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});

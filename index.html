@@ -26,7 +26,6 @@
   })();
 </script>
 <meta charset="utf-8">
-<link rel="preload" href="data.js" as="script">
 <link rel="preload" href="img/sponsors/house-leaderboard-728x90.webp" as="image" type="image/webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="preconnect" href="https://api.weather.gov">
 
@@ -52,15 +51,743 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Hanceville Entertainment and Shopping: Businesses, Restaurants, Churches, Schools and Services in Hanceville and Cullman County, Alabama</title>
 <meta name="description" content="Hanceville Entertainment and Shopping is a local news organization for Hanceville and Cullman County, Alabama. It publishes dated local news from recorded sources and provides the Community Guide, a free directory of verified local listings.">
 <meta name="keywords" content="Hanceville Alabama, Cullman County, local businesses, business directory, restaurants near me, barber shop Hanceville, churches, schools, auto repair, shopping, nonprofits, help resources, Smith Lake, Wallace State">
 <link rel="canonical" href="https://shoplocalhanceville.github.io/">
 <meta name="geo.region" content="US-AL"><meta name="geo.placename" content="Hanceville, Cullman County, Alabama"><meta name="geo.position" content="34.0614;-86.7633"><meta name="ICBM" content="34.0614, -86.7633">
 <meta name="theme-color" content="#5B21B6">
-<link rel="preload" href="home.css?v=1" as="style">
-<link rel="stylesheet" href="home.css?v=1">
+<style>
+/* Inlined from home.css so the homepage can paint without a render-blocking stylesheet request. */
+/* Hanceville Entertainment and Shopping - glossy theme. Spec 11 finish system.
+   Glossy frame, calm page: gloss lives on chrome and controls;
+   reading surfaces stay matte. Tokens tuned to WCAG 4.5:1. */
+:root{
+  --bg:#FFFFFF; --surface:#FFFFFF; --surface-alt:#F3F1F8; --raised:#FFFFFF;
+  --ink:#17121F; --ink-2:#4C4660; --line:#DDD6EA;
+  --purple:#6D28D9; --purple-deep:#5B21B6; --purple-bright:#7C3AED;
+  --gold:#B98A12; --focus:#6D28D9;
+  --sheen:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%);
+  --bar-bg:#101016;
+  --bar-ink:#F5F3FA;
+  --shadow-bar:0 -6px 24px rgba(23,18,31,.10);
+  --radius:16px;
+}
+[data-theme="dark"]{
+  --bg:#0A0A0E; --surface:#14141B; --surface-alt:#1D1D27; --raised:#1D1D27;
+  --ink:#F5F3FA; --ink-2:#C9C2DC; --line:#322C47;
+  --purple:#A78BFA; --purple-deep:#8B5CF6; --purple-bright:#C4B5FD;
+  --gold:#E9B949; --focus:#C4B5FD;
+  --bar-bg:#101016;
+  --bar-ink:#F5F3FA;
+  --shadow-bar:0 -6px 24px rgba(0,0,0,.5);
+}
+/* Wallace State content scope: orange, blue, white - same finish. */
+.wallace{
+  --purple:#1E40AF; --purple-deep:#1E3A8A; --purple-bright:#1D4ED8;
+  --gold:#EA580C; --focus:#1E40AF;
+}
+.wallace .btn-primary,.wallace .tab-pill{background:#1E40AF}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:400 17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  padding-bottom:84px}
+a{color:var(--purple-deep)} [data-theme="dark"] a{color:var(--purple)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+/* ---------- bars ---------- */
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:12px;
+  padding:10px 16px;background:var(--bar-bg);background-image:var(--sheen);color:var(--bar-ink);border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.topbar .brand{font-weight:800;font-size:19px;color:var(--bar-ink);text-decoration:none}
+.topbar nav{margin-left:auto;display:flex;gap:4px}
+.topbar nav a{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;
+  border-radius:999px;color:var(--bar-ink);text-decoration:none;font-weight:600}
+.topbar nav a[aria-current]{background:var(--purple);color:#fff;
+  background-image:var(--sheen);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.iconbtn{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:12px;
+  background:var(--surface);color:var(--ink);cursor:pointer;font-size:16px}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:6px;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:var(--bar-bg);background-image:var(--sheen);color:var(--bar-ink);box-shadow:var(--shadow-bar);
+  border-top:1px solid transparent;
+  border-image:linear-gradient(90deg,transparent,var(--purple-bright),transparent) 1;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.tabbar a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;background:#101016}
+.tabbar a .tab-in{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;
+  color:var(--bar-ink);font-weight:600;background:#101016}
+.tabbar a{text-decoration:none}
+.tabbar a[aria-current] .tab-in{background:var(--purple);color:#fff;background-image:var(--sheen);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 8px rgba(0,0,0,.18);min-height:36px}@media (forced-colors:active){.tabbar a[aria-current] .tab-in{outline:2px solid ButtonText;outline-offset:-2px}}
+.topbar a:focus-visible,.topbar button:focus-visible,.tabbar a:focus-visible{outline-color:#C4B5FD}
+.tab-badge{background:var(--purple-deep);color:#fff;border-radius:999px;font-size:12px;
+  min-width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
+.tab-dot{width:9px;height:9px;border-radius:50%;background:var(--purple)}
+/* ---------- hero / sections ---------- */
+.hero{padding:28px 16px 8px;max-width:1080px;margin:0 auto}
+.hero h1{font-size:30px;line-height:1.2;margin:0 0 6px}
+.hero p{color:var(--ink-2);margin:0 0 16px}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-height:52px;font-size:17px;padding:0 16px;border-radius:14px;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:inset 0 2px 5px rgba(23,18,31,.10)}
+main{max-width:1080px;margin:0 auto;padding:8px 16px 24px}
+h2{font-size:22px;margin:26px 0 10px}
+.strip{display:flex;gap:10px;align-items:center;background:var(--surface-alt);
+  border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
+.taskgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.taskgrid a{display:flex;align-items:center;gap:9px;min-height:56px;padding:10px 12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  color:var(--ink);text-decoration:none;font-weight:600}
+/* ---------- listing cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;display:flex;flex-direction:column;gap:8px}
+.card:target{outline:3px solid var(--purple);outline-offset:2px}
+.card .logo{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:12px;background:#fff;padding:0;box-sizing:border-box;
+  border:1px solid var(--line);cursor:zoom-in}
+.card h3{margin:0;font-size:19px;line-height:1.3}
+.card .cat{color:var(--ink-2);font-size:15px;margin:0}
+.card .addr,.card .ph{margin:0;font-size:16px}
+.actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:48px;display:inline-flex;align-items:center;gap:7px;padding:0 16px;
+  border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-weight:700;text-decoration:none;cursor:pointer;font-size:16px}
+.btn-primary{background:var(--purple);color:#fff;border-color:transparent;
+  background-image:var(--sheen);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:active{background-image:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 55%)}
+.btn .star{font-size:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--purple);color:#fff;background-image:var(--sheen)}
+.embedbox{border:1px dashed var(--line);border-radius:12px;padding:10px;background:var(--surface-alt)}
+.embedbox iframe{width:100%;border:0;border-radius:8px;background:#fff}
+.noresults{background:var(--surface-alt);border-radius:var(--radius);padding:16px}
+.showmore{display:block;margin:18px auto;min-width:220px}
+dialog{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);
+  color:var(--ink);max-width:min(92vw,640px);padding:16px}
+dialog::backdrop{background:rgba(10,8,16,.72)}
+dialog img{max-width:100%;height:auto;background:#fff;border-radius:8px}
+.totop{position:fixed;right:14px;bottom:96px;z-index:40}
+footer{max-width:1080px;margin:0 auto;padding:20px 16px;color:var(--ink-2);font-size:15px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-transparency:reduce){
+  .topbar,.tabbar{background:#101016;backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{.tabbar,.topbar .iconbtn,.totop{display:none}body{padding-bottom:0}}
+
+/* === Interactive home (v3) === */
+.heroPanel{max-width:1080px;margin:14px auto 0;padding:22px 16px 18px;border-radius:20px;
+  background:linear-gradient(160deg,#17102B,#241145 55%,#17102B);color:#F5F3FA;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(10,6,24,.35)}
+.heroPanel h1{font-size:30px;line-height:1.2;margin:0 0 4px;text-align:center}
+.heroPanel .tag{text-align:center;color:#C9C2DC;margin:0 0 16px}
+.bigsearch{position:relative;display:flex;max-width:660px;margin:0 auto;background:#fff;
+  border-radius:999px;padding:5px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.bigsearch input{flex:1;border:0;background:transparent;color:#17121F;font-size:19px;
+  padding:0 18px;min-height:52px;outline:none;min-width:0}.bigsearch:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.bigsearch button{border-radius:999px;min-height:52px;padding:0 26px}
+.suggest{position:absolute;left:8px;right:8px;top:calc(100% + 8px);background:#fff;color:#17121F;
+  border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.35);overflow:hidden;z-index:60;text-align:left}
+.suggest button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:6px 12px;
+  background:#fff;border:0;border-bottom:1px solid #EEEAF6;cursor:pointer;font-size:16px;color:#17121F;text-align:left}
+.suggest button:last-child{border-bottom:0}
+.suggest img{width:46px;height:46px;object-fit:contain;border-radius:8px;background:#fff}
+.suggest small{color:#4C4660}
+.quickrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.quickrow button{min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font-weight:700;
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);color:#F5F3FA}
+.railwrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.railhead{display:flex;align-items:center;gap:8px;margin:22px 0 8px}
+.railhead h2{margin:0;font-size:21px}
+.railhead .arrows{margin-left:auto;display:flex;gap:6px}
+.railhead .arrows button{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font-size:18px;cursor:pointer}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;
+  scrollbar-width:thin}
+.rail>*{scroll-snap-align:start;flex:0 0 auto}
+.ktile{width:138px;min-height:92px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;padding:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:16px}
+.ktile small{color:var(--ink-2);font-weight:600}
+.ktile[aria-pressed="true"]{background:var(--purple);color:#fff;background-image:var(--sheen)}
+.ktile[aria-pressed="true"] small{color:#EDE9FE}
+.fcard{width:250px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:12px;display:flex;flex-direction:column;gap:7px}
+.fcard img{width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0;box-sizing:border-box}
+.fcard h3{margin:0;font-size:17px;line-height:1.3}
+.stickybar{position:sticky;top:57px;z-index:30;background:var(--bar-bg);background-image:var(--sheen);color:var(--bar-ink);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);
+  border-radius:14px;padding:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#savedOnly,#openNow{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-width:26px;min-height:26px;margin:1px 1px 1px 2px;position:relative;background:transparent;cursor:pointer}
+#savedOnly::before,#openNow::before{content:"";position:absolute;left:2px;top:2px;width:22px;height:22px;box-sizing:border-box;border:2px solid var(--ink-2);border-radius:5px;background:var(--surface)}
+#savedOnly:checked::before,#openNow:checked::before{background:var(--purple);border-color:var(--purple)}
+#savedOnly:checked::after,#openNow:checked::after{content:"";position:absolute;left:8px;top:5px;width:7px;height:12px;box-sizing:border-box;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+
+.daynight{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;
+  border-radius:999px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font-weight:700;cursor:pointer;font-size:15px}
+.hint{color:var(--ink-2);font-size:14px;margin:2px 0 0}
+
+.ic{width:20px;height:20px;flex:0 0 auto;vertical-align:-4px}.btn .ic{width:18px;height:18px}.tab-in .ic{width:19px;height:19px}.ktile .ic{width:26px;height:26px}
+
+.menuWrap{position:relative}
+.menuPanel{position:absolute;right:0;top:calc(100% + 8px);min-width:250px;max-height:70vh;overflow:auto;
+ background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(10,6,24,.35);
+ padding:8px;z-index:80}
+.menuPanel a{display:block;padding:11px 12px;border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}
+.menuPanel a:hover,.menuPanel a:focus{background:var(--surface-2)}
+.menuPanel hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.brand{font-size:19px;line-height:1.15}
+.ctaBanner{margin:26px 0 6px;padding:22px;border-radius:16px;color:#fff;text-align:center;background:linear-gradient(135deg,#3B1470,#6D28D9);box-shadow:var(--shadow-card)}
+.ctaBanner h2{margin:0 0 8px;font-size:24px}
+.ctaBanner p{margin:0 auto 14px;max-width:640px;opacity:.94}
+
+.helpbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:5px solid #DC2626;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow-card)}
+.hb-title{font-size:17px;margin-right:2px}
+.helpchip{display:inline-flex;align-items:center;min-height:44px;padding:8px 13px;border-radius:999px;background:var(--surface-2);color:var(--ink);text-decoration:none;font-weight:700;border:1px solid var(--line)}
+.helpchip.danger{background:#DC2626;color:#fff;border-color:#DC2626}
+.wxalert{max-width:1180px;margin:12px auto 0;padding:13px 16px;border-radius:12px;background:#7F1D1D;color:#fff;font-weight:600}
+.wxalert a{color:#FDE68A}
+.card .desc{font-size:15.5px;line-height:1.45;color:var(--ink-2);margin:2px 0 4px;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.trustline{margin:12px 0 0;font-size:14.5px;opacity:.92}
+.sharelink{background:none;border:0;color:#E9D5FF;font-weight:700;cursor:pointer;font-size:14.5px;text-decoration:underline;padding:4px}
+html{scroll-behavior:smooth}
+section[id],main[id]{scroll-margin-top:86px}html{scroll-padding-bottom:84px}
+.card{transition:transform .22s ease,box-shadow .22s ease}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,10,50,.18)}}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+[data-reveal].in{opacity:1;transform:none}
+.footlinks a{color:var(--purple);font-weight:600}
+#siteinfo details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin:0 0 10px}
+#siteinfo summary{cursor:pointer;font-weight:700;font-size:17px;padding:10px 0;min-height:28px}
+#siteinfo details p{margin:0 0 12px;line-height:1.55}
+@media print{
+ header.topbar,.tabbar,.heroPanel,.helpbar,.wxalert,.ctaBanner,.stickybar,.arrows,#toTop,.menuWrap,#shareSite,.suggest,.fbembed,.embedbox{display:none!important}
+ body{background:#fff;color:#000}
+ .card{break-inside:avoid;box-shadow:none;border:1px solid #999}
+ .grid{display:block}.card{margin:0 0 10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}[data-reveal]{opacity:1;transform:none}}
+
+/* even rails: photos fill a fixed frame (cropped like a photo should be), officials are uniform circles */
+#prail figure{width:264px}
+#prail img{width:100%;height:176px;object-fit:cover;border-radius:12px;display:block}
+#prail figcaption{font-size:13.5px;margin-top:6px;text-align:center;color:var(--ink-2)}
+#orail figure{width:124px;position:relative}
+#orail img{width:104px;height:104px;object-fit:cover;border-radius:50%;display:block;margin:0 auto;border:2px solid var(--purple)}
+#orail figcaption{font-size:12.5px;margin-top:6px;line-height:1.3}
+/* reveal fail-safe: content appears even if a script hiccups */
+@keyframes rvShow{to{opacity:1;transform:none}}
+[data-reveal]{animation:rvShow .7s ease 3s forwards}
+/* gentle, even transitions */
+.fcard{transition:transform .22s ease,box-shadow .22s ease}
+@media(hover:hover){.fcard:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(20,10,50,.18)}}
+.ktile{transition:transform .18s ease,background .18s ease}
+.helpchip{transition:transform .15s ease,background .15s ease}
+.btn{transition:transform .15s ease,background .15s ease,box-shadow .15s ease}
+#wxNow{background:rgba(255,255,255,.08);color:#EDE8DC;border:1px solid rgba(255,255,255,.25);min-height:24px}
+
+/* ==== FIT PASS 2026-10-20: the page must fit every screen - phone, tablet, computer.
+   Nothing may ever be wider than the device screen; the header rearranges itself
+   on small screens instead of forcing the page wide. ==== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:hidden;overflow-x:clip}
+img{max-width:100%}
+.topbar{flex-wrap:wrap}
+.topbar .brand{min-width:0}
+.menuPanel{max-width:calc(100vw - 24px)}
+@media (max-width:900px){
+  .topbar .brand{font-size:17.5px}
+  .daynight{padding:0 11px}
+}
+@media (max-width:680px){
+  .topbar{gap:8px;padding:8px 10px}
+  .topbar .brand{flex:1 1 100%;font-size:17px}
+  .daynight{padding:0 12px;font-size:14.5px}
+  .stickybar{top:104px}
+  .hero{padding:20px 12px 4px}
+  main{padding:8px 10px 24px}
+}
+.foot-links ul{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;list-style:none;margin:18px 0 0;padding:0}.foot-links li{margin:0}.foot-links a{display:inline-block;padding:6px 2px;min-height:24px}
+.card .logo.ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#241243,#6D28D9);color:#fff;font-size:64px;line-height:1;cursor:default;border:1px solid var(--line)}
+.skiplink{position:fixed;left:12px;top:-60px;z-index:999;background:var(--purple);color:#fff;padding:10px 18px;border-radius:0 0 12px 12px;font-weight:700;text-decoration:none;transition:top .15s ease}
+.skiplink:focus{top:0;color:#fff}
+
+#profileView{position:fixed;inset:0;background:var(--bg);color:var(--ink);z-index:1200;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#profileView[hidden]{display:none}
+.pf-bar{position:sticky;top:0;background:var(--bar-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 14px;z-index:2}
+.pf-inner{max-width:760px;margin:0 auto;padding:18px 16px 48px}
+.pf-head{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.pf-logo{width:150px;height:100px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:12px}
+.pf-portrait{width:110px;height:110px;object-fit:cover;border-radius:50%;border:3px solid var(--purple)}
+.pf-name{margin:0 0 4px;font-size:26px;line-height:1.15}
+.pf-sub{margin:2px 0;color:var(--ink-2);font-size:15px}
+.pf-h{margin:20px 0 6px;font-size:18px;color:var(--purple)}
+.pf-text{margin:0;font-size:16.5px;line-height:1.55}
+.pf-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pf-acts .btn{min-height:46px;display:inline-flex;align-items:center;gap:7px}
+#orail figure{cursor:pointer}#orail figure:focus-within{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.card h3{cursor:pointer}
+
+.openst{font-weight:600;font-size:.92em;margin:.15em 0 0}.openst:before{content:"\25CF  "}
+
+/* Layout stability: rails reserve their filled height from first paint, and
+   featured card titles reserve three lines so the daily rotation cannot
+   change card height (a fourth line is covered by the rail reserve). */
+.fcard h3{min-height:3.9em}
+#wxNow{min-height:52px}
+@media (max-width:900px){#wxNow{min-height:79px}}
+#krail{min-height:139px}
+#frail{min-height:354px}
+#orail{min-height:182px}
+#prail{min-height:232px}
+#trail{min-height:108px}
+
+.bd-build{max-width:1060px;margin:18px auto 0;padding:0 16px}
+.bd-build-in{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,#2a1252,#4c1d95);border:1px solid #6d28d9;border-radius:20px;padding:18px 22px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.bd-build-in img{width:112px;height:112px;object-fit:cover;border-radius:16px;background:#fff;flex:0 0 auto}
+.bd-build-in h2{margin:0 0 4px;font-size:1.5rem;letter-spacing:.04em}
+.bd-build-in p{margin:0;color:#e4d6ff;font-size:1rem;line-height:1.45}
+.bd-build-in .bd-big{color:#fff;font-weight:800}
+@media (max-width:560px){.bd-build-in{flex-direction:column;text-align:center;padding:18px}}
+/*
+ * sponsor-slots.css - WS2 sponsor slot system (STAGED, NOT LIVE).
+ *
+ * Reserved-box rules per WS2 design section 3: every slot declares its
+ * exact box in CSS before any creative exists, so a late, missing, or
+ * unsold creative can never move page content. Layout shift from these
+ * slots is zero by construction: the box has a fixed aspect ratio and a
+ * min-height floor at each breakpoint, and the creative image is
+ * absolutely filled inside it.
+ *
+ * Theme: black, purple, white, matching the site theme.
+ */
+
+/* ---------- Slot shell ---------- */
+
+.sp-slot {
+  margin: 1.25rem auto;
+  text-align: left;
+}
+
+.sp-slot--leaderboard { max-width: 728px; }
+.sp-slot--rectangle { max-width: 300px; }
+
+/* The disclosure label is real text in the slot markup, present in
+   every state (paid or house), per WS2 design section 5. A paid slot
+   reads "Sponsored" / "Patrocinado". A house slot reads the house
+   attribution instead, so the paid label is never diluted. */
+.sp-label {
+  margin: 0 0 0.35rem;
+  height: 1.5rem;
+  line-height: 1.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3d3d3d;
+}
+
+/* The label line is a fixed height in every state, so swapping between
+   the Sponsored label and the longer house attribution can never move
+   the reserved box below it. The full house attribution also appears
+   in the house creative itself and in its alternative text. */
+.sp-label--house {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Reserved boxes ---------- */
+
+.sp-box {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #d9d2e8;
+  border-radius: 12px;
+  background: #0d0d0f;
+}
+
+.sp-box--728x90 {
+  aspect-ratio: 728 / 90;
+  min-height: 90px;
+}
+
+.sp-box--300x250 {
+  aspect-ratio: 300 / 250;
+  min-height: 250px;
+}
+
+/* The creative link and image fill the reserved box exactly. The image
+   carries explicit width and height attributes in markup matching the
+   slot, plus the CSS fill here, so nothing reflows when it loads. */
+.sp-creative {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sp-creative img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sp-creative:focus-visible {
+  outline: 3px solid #7b2ff7;
+  outline-offset: 2px;
+}
+
+/* ---------- Our Sponsors row (H-2) ---------- */
+
+.sp-row {
+  margin: 1.5rem auto;
+  max-width: 1100px;
+}
+
+.sp-row-heading {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.sp-row-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.sp-row .sp-slot {
+  margin: 0;
+}
+
+/* ---------- Breakpoints ---------- */
+
+/* Mobile form of H-1: the 320x50 banner box replaces the leaderboard
+   box. Both boxes are declared in the markup-free CSS only; the engine
+   swaps the creative file, the box geometry comes from here. */
+@media (max-width: 760px) {
+  .sp-slot--leaderboard { max-width: 320px; }
+  .sp-box--728x90 {
+    aspect-ratio: 320 / 50;
+    min-height: 50px;
+  }
+}
+
+/* Forced-colors survival (WS2 design section 9): the sponsor name
+   lives in the image alternative text and in the visible label, never
+   in color alone. The border keeps the box visible in forced-colors
+   mode. */
+@media (forced-colors: active) {
+  .sp-box { border: 1px solid CanvasText; }
+}
+
+/* Publish-lane correction (queue Step 36 composition): the label color
+   above is tuned for the light theme. The homepage and the generated
+   pages both follow the visitor's theme, and on the dark theme
+   #3d3d3d measures 1.81:1 against the page background, which would
+   leave the disclosure label unreadable. In the dark theme the label
+   therefore takes a light ink color. Geometry is unchanged, so the
+   reserved-box rule is untouched. */
+[data-theme="dark"] .sp-label { color: #C9C2DC; }
+
+/* Homepage 2027 overlay. Loaded after home.css. */
+
+:root {
+  --bg: #f6f4fa;
+  --surface: #ffffff;
+  --surface-alt: #eee8f7;
+  --raised: #ffffff;
+  --ink: #16121f;
+  --ink-2: #3f3a4d;
+  --line: #d5cde4;
+  --purple: #5b21b6;
+  --purple-deep: #4c1d95;
+  --purple-bright: #6d28d9;
+  --gold: #5b21b6;
+  --focus: #5b21b6;
+  --bar-bg: #14111c;
+  --bar-ink: #f7f4fc;
+  --radius: 18px;
+}
+
+[data-theme="dark"] {
+  --bg: #0c0b11;
+  --surface: #17151f;
+  --surface-alt: #221e2d;
+  --raised: #17151f;
+  --ink: #f6f3fb;
+  --ink-2: #d2cbe0;
+  --line: #3a3450;
+  --purple: #c4b5fd;
+  --purple-deep: #ddd0ff;
+  --purple-bright: #ddd0ff;
+  --gold: #c4b5fd;
+  --focus: #c4b5fd;
+  --bar-bg: #100e16;
+  --bar-ink: #f7f4fc;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+.topbar {
+  background: var(--bar-bg);
+  background-image: none;
+  border-bottom: 1px solid #2a2438;
+  padding: 12px 18px;
+}
+
+.topbar .brand {
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+
+.daynight {
+  border-radius: 999px;
+  background: #ffffff;
+  color: #16121f;
+}
+
+[data-theme="dark"] .daynight {
+  background: #221e2d;
+  color: #f6f3fb;
+}
+
+.bd-build { max-width: 1180px; }
+
+.bd-build-in {
+  background: #24183a;
+  border: 1px solid #3d2d5c;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.heroPanel {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 28px 20px 22px;
+  border-radius: 24px;
+  background: #1b1428;
+  box-shadow: none;
+}
+
+.heroPanel h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -0.03em;
+}
+
+.heroPanel h1 span { color: #ddd0ff !important; }
+
+.bigsearch {
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.wrap,
+.railwrap,
+main,
+footer,
+#siteinfo {
+  max-width: 1180px;
+}
+
+.card,
+.fcard,
+.ktile {
+  border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(22, 18, 31, 0.06), 0 10px 28px rgba(22, 18, 31, 0.08);
+}
+
+.btn-primary {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+#mypages .gloss {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px !important;
+}
+
+.ctaBanner {
+  background: #24183a;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+.tabbar {
+  background: #14111c;
+  background-image: none;
+  border-top: 1px solid #2a2438;
+}
+
+.helpchip.danger {
+  background: #9f1239;
+  border-color: #9f1239;
+  color: #ffffff;
+}
+
+.skiplink {
+  background: #5b21b6;
+  color: #ffffff;
+}
+
+#library-promo a {
+  background: #24183a !important;
+  border-left-color: #c4b5fd !important;
+}
+
+@media (max-width: 680px) {
+  .heroPanel { margin-left: 12px; margin-right: 12px; }
+}
+
+/* Fit and layout expansion. Text stays inside the viewport. */
+html, body { max-width: 100%; }
+.heroPanel,
+.bd-build,
+.wrap,
+.railwrap,
+main,
+footer,
+#siteinfo {
+  max-width: min(1180px, 100%);
+  box-sizing: border-box;
+}
+.heroPanel,
+.bd-build-in,
+.heroPanel h1,
+.heroPanel .tag,
+.heroPanel p,
+.bd-build p,
+.trustline,
+.hint {
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
+}
+.heroPanel .tag,
+.heroPanel h1,
+#orgDescriptor {
+  max-width: 100%;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.bigsearch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  max-width: 760px;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+.bigsearch input {
+  flex: 1 1 100%;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #16121f;
+  font-size: 1.05rem;
+}
+.bigsearch input::placeholder { color: #3f3a4d; opacity: 1; }
+.bigsearch button {
+  flex: 1 1 10rem;
+  min-height: 48px;
+  padding: 0 16px;
+}
+.home-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: min(1180px, 100%);
+  margin: 16px auto 0;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+.home-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  font-weight: 700;
+}
+.home-jump a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.wrap > h2,
+.railhead h2 {
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--purple);
+}
+.totop {
+  right: 12px;
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  pointer-events: none;
+}
+.totop.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.topbar {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-left: calc(12px + env(safe-area-inset-left, 0px));
+  padding-right: calc(12px + env(safe-area-inset-right, 0px));
+}
+.tabbar {
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(8px + env(safe-area-inset-left, 0px));
+  padding-right: calc(8px + env(safe-area-inset-right, 0px));
+}
+body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+
+@media (min-width: 760px) {
+  .bigsearch input { flex: 1 1 100%; }
+  .heroPanel { padding: 36px 32px 28px; }
+  .home-jump { padding: 0 20px; }
+}
+@media (min-width: 1100px) {
+  .heroPanel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 8px 28px;
+    align-items: center;
+    text-align: left;
+  }
+  .heroPanel h1,
+  .heroPanel .tag,
+  .trustline { text-align: left; }
+  .heroPanel h1,
+  .heroPanel .tag,
+  #orgDescriptor { grid-column: 1; }
+  .bigsearch,
+  .quickrow,
+  #wxNow,
+  .trustline { grid-column: 2; }
+  .bigsearch { max-width: none; margin: 0; }
+  .quickrow { justify-content: flex-start; }
+}
+
+</style>
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" hreflang="en" href="https://shoplocalhanceville.github.io/">
 <link rel="alternate" hreflang="x-default" href="https://shoplocalhanceville.github.io/">
@@ -388,7 +1115,7 @@
   <p class="tag">Your hometown guide to every local business, restaurant, church, school, and helping hand in Hanceville and Cullman County, Alabama, real phone numbers, directions, and the latest local posts, all in one free place.</p>
   <div class="bigsearch" role="search">
     <label for="q" style="position:absolute;left:-9999px">Search listings</label>
-    <input id="q" type="search" placeholder="Search barbers, food, churches, schools, or a business name" autocomplete="off">
+    <input id="q" type="search" placeholder="Search a name or service" autocomplete="off">
     <button class="btn btn-primary" id="qGo" type="button">Search</button>
     <div id="suggest" class="suggest" hidden></div>
     <button type="button" class="btn ws5-ask-btn" data-ws5-ask>Ask the directory</button>
@@ -403,6 +1130,15 @@
   </div>
   <p id="wxNow" class="strip wxline" style="max-width:660px;margin:14px auto 0">Loading Hanceville weather from the National Weather Service…</p>
 </section>
+
+<nav class="home-jump" aria-label="On this page">
+  <a href="#newslead">Latest News</a>
+  <a href="#guide">Community Guide</a>
+  <a href="#krail">Browse by kind</a>
+  <a href="directory.html">Full directory</a>
+  <a href="events.html">Events</a>
+  <a href="news.html">News</a>
+</nav>
 
 <section class="wrap" id="newslead" aria-label="Latest News">
  <h2 id="newsLeadH" style="margin-top:0">Latest News</h2>
@@ -566,8 +1302,7 @@
   <a href="#results" id="savedTab"><span class="tab-in"><svg class="ic"><use href="#i-heart"/></svg> Saved</span></a>
 </nav>
 
-<script src="data.js" defer></script>
-<script src="home.js?v=7" defer></script>
+<script src="home-boot.js?v=1" defer></script>
 
 <div id="profileView" hidden role="dialog" aria-modal="true" aria-label="Profile">
   <div class="pf-bar"><button type="button" class="btn" id="pfBack">&#8592; <span id="pfBackLabel">Back to listings</span></button></div>
